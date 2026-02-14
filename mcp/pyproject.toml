@@ -1,10 +1,15 @@
 [project]
 name = "iflow-mcp_jenasuraj-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Notion MCP Server with content extraction and insertion capabilities"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "mcp>=1.13.1",
+    "notion-client>=2.5.0",
+    "python-dotenv>=1.1.1",
+    "requests>=2.32.5"
+]
 
 [project.scripts]
 mcp-notion-server = "server:main"

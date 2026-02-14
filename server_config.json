@@ -1,0 +1,3 @@
+{
+  "serverConfig": "{\"mcpServers\":{\"notion-server\":{\"command\":\"uvx\",\"args\":[\"--from\",\"iflow-mcp_jenasuraj-mcp\",\"mcp-notion-server\",\"--transport\",\"stdio\"],\"env\":{\"NOTION_TOKEN_NO\":\"${NOTION_TOKEN_NO}\"},\"values\":{\"NOTION_TOKEN_NO\":{\"type\":\"string\",\"title\":\"Notion API Token\",\"description\":\"Your Notion integration token\",\"default\":\"\"}}}}}"
+}
