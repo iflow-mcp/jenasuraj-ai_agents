@@ -4,11 +4,12 @@ from dotenv import load_dotenv
 load_dotenv()
 import os
 import json
-from firecrawl import Firecrawl
 from notion_client import Client
 import requests
+
+NOTION_TOKEN = os.getenv("NOTION_TOKEN_NO", "")
 mcp = FastMCP("notion_server")
-notion = Client(auth=os.getenv("NOTION_TOKEN_NO")) 
+notion = Client(auth=NOTION_TOKEN) 
 
 
 
@@ -38,7 +39,7 @@ def content_extractor(input: str):
             return "".join([t["text"]["content"] for t in block[block_type]["rich_text"]])
         return ""
 
-    block_data = retrieve_notion_block(input, os.getenv("NOTION_TOKEN_NO"))
+    block_data = retrieve_notion_block(input, NOTION_TOKEN)
     if not block_data:
         return []
     contents = []
@@ -52,7 +53,6 @@ def content_extractor(input: str):
 
 
 
-
 @mcp.tool()
 def id_extractor(input: str) -> str:
     """
@@ -61,7 +61,7 @@ def id_extractor(input: str) -> str:
     Output: Dictionary mapping page titles to their block IDs.
     """
     print("Running idExtractor with input:", input)
-    notion = Client(auth=os.getenv("NOTION_TOKEN_NO"))
+    notion = Client(auth=NOTION_TOKEN)
     page_dict = {}
     response = notion.search(filter={"property": "object", "value": "page"})
     for page in response["results"]:
@@ -85,7 +85,7 @@ def insert_content(input: str, content):
 
     url = f'https://api.notion.com/v1/blocks/{input}/children'
     headers = {
-        "Authorization": f"Bearer {os.getenv("NOTION_TOKEN_NO")}",
+        "Authorization": f"Bearer {NOTION_TOKEN}",
         "Content-Type": "application/json",
         "Notion-Version": "2022-06-28"
     }
@@ -115,6 +115,9 @@ def insert_content(input: str, content):
         return f"🚨 Could not make a request to Notion: {e}"
 
 
+def main():
+    mcp.run(transport="stdio")
+
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    main()

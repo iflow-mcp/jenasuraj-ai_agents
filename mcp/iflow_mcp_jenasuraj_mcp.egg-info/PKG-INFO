@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: iflow-mcp_jenasuraj-mcp
+Version: 0.1.0
+Summary: Notion MCP Server with content extraction and insertion capabilities
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
